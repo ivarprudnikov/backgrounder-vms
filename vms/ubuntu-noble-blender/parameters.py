@@ -11,7 +11,7 @@ def bake(base, output, work):
 trap 'shutdown -P +1' EXIT
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o Acquire::Retries=3 update --error-on=any
-apt-get -o Acquire::Retries=3 install -y --no-install-recommends blender
+apt-get -o Acquire::Retries=3 install -y --no-install-recommends blender python3-numpy python3-pil
 blender --version
 apt-get clean
 rm -f /etc/ssh/ssh_host_* /var/lib/systemd/random-seed
